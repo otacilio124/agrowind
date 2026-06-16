@@ -1,0 +1,142 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  @apply scroll-smooth;
+}
+
+body {
+  @apply bg-surfaceDark text-slate-100 font-body antialiased;
+}
+
+.light body,
+html:not(.dark) body {
+  @apply bg-surfaceLight text-slate-800;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: rgba(148, 163, 184, 0.35);
+  border-radius: 9999px;
+}
+
+/* Ajustes do MapLibre para combinar com o tema dark */
+.maplibregl-map {
+  font-family: "Roboto", "SF Pro", sans-serif;
+}
+
+.maplibregl-ctrl-group {
+  background-color: #1e293b;
+  border: 1px solid #334155;
+}
+
+.maplibregl-ctrl-group button {
+  background-color: transparent;
+}
+
+.maplibregl-ctrl-group button:hover {
+  background-color: #334155;
+}
+
+.maplibregl-ctrl-attrib {
+  background-color: rgba(15, 23, 42, 0.6) !important;
+  color: #cbd5e1;
+}
+
+.maplibregl-ctrl-attrib a {
+  color: #cbd5e1;
+}
+
+.agrowind-plot-popup .maplibregl-popup-content {
+  background: #1e293b;
+  color: #f8fafc;
+  border: 1px solid #334155;
+  border-radius: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+.agrowind-plot-popup .maplibregl-popup-tip {
+  border-top-color: #334155;
+  border-bottom-color: #334155;
+}
+
+.maplibregl-popup-content {
+  background: #1e293b;
+  color: #f8fafc;
+  border-radius: 0.5rem;
+}
+
+.maplibregl-popup-tip {
+  border-top-color: #1e293b;
+  border-bottom-color: #1e293b;
+}
+
+.maplibregl-popup-close-button {
+  color: #cbd5e1;
+}
+
+/* Ícones de previsão animados */
+@keyframes rain-drop {
+  0%, 100% { transform: translateY(0); opacity: 1; }
+  50% { transform: translateY(3px); opacity: 0.6; }
+}
+.animate-rain-drop {
+  animation: rain-drop 1s ease-in-out infinite;
+}
+
+@keyframes storm-flash {
+  0%, 45%, 55%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+.animate-storm-flash {
+  animation: storm-flash 1.8s ease-in-out infinite;
+}
+
+/* Cartões e superfícies */
+.card {
+  @apply rounded-2xl border border-slate-200 bg-white/80 shadow-lg shadow-slate-900/5 backdrop-blur transition dark:border-slate-800 dark:bg-slate-900/60 dark:shadow-slate-950/40;
+}
+
+.btn-primary {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl bg-safra px-4 py-2.5 font-display font-semibold text-slate-950 transition hover:bg-emerald-400 disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+.btn-secondary {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl bg-atmosfera/90 px-4 py-2.5 font-display font-semibold text-slate-950 transition hover:bg-sky-400 disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+.btn-ghost {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl border border-slate-700 px-4 py-2.5 font-display font-semibold text-slate-200 transition hover:border-slate-500 hover:bg-slate-800;
+}
+
+.input-field {
+  @apply w-full rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2.5 text-sm text-slate-100 placeholder:text-slate-500 focus:border-atmosfera focus:outline-none focus:ring-2 focus:ring-atmosfera/40;
+}
+
+.label-field {
+  @apply mb-1.5 block text-sm font-medium text-slate-300;
+}
+
+.badge-ideal {
+  @apply bg-safra/20 text-safra border border-safra/40;
+}
+
+.badge-atencao {
+  @apply bg-alerta/20 text-alerta border border-alerta/40;
+}
+
+.badge-inadequado {
+  @apply bg-red-500/20 text-red-400 border border-red-500/40;
+}
